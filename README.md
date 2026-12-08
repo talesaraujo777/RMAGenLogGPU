@@ -70,22 +70,6 @@ do BMC e utiliza o MAC como identificador do diretório da máquina.
                                        └─────────────────────────┘
 ```
 
-## 🚀 Utilização
-Executando o script
-```text
-sudo apt update -y
-
-sudo apt install git -y
-
-git clone https://github.com/talesaraujo777/RMAGenLogGPU.git
-
-cd RMAGenLogGPU
-
-chmod +x RMAGenLogGPU.sh
-
-sudo ./RMAGenLogGPU.sh
-
-```
 ## 📦 Resultado da coleta
 
 Após a execução, os arquivos estarão disponíveis em:
@@ -113,6 +97,23 @@ LOGs/
         ├── log_kernel.txt
         ├── output_nvidia_bug_report.txt
         └── nvidia-bug-report.log
+```
+
+## 🚀 Utilização
+Executando o script
+```text
+sudo apt update -y
+
+sudo apt install git -y
+
+git clone https://github.com/talesaraujo777/RMAGenLogGPU.git
+
+cd RMAGenLogGPU
+
+chmod +x RMAGenLogGPU.sh
+
+sudo ./RMAGenLogGPU.sh
+
 ```
 
 <p align="center"> 🐧 </p>
