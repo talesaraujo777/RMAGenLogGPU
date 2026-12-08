@@ -31,6 +31,7 @@ EOF
 ERROS=0
 
 if sudo apt-get install -y ipmitool >/dev/null 2>&1; then
+    echo
     echo -e "Executando RMAGenLogGPU..."
 else
     echo -e "${RED}[ERRO]${RESET} IPMITool não responde!" 
