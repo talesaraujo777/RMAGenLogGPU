@@ -73,6 +73,10 @@ do BMC e utiliza o MAC como identificador do diretório da máquina.
 ## 🚀 Utilização
 Executando o script
 ```text
+sudo apt update -y
+
+sudo apt install git -y
+
 git clone https://github.com/talesaraujo777/RMAGenLogGPU.git
 
 cd RMAGenLogGPU
