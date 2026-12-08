@@ -110,9 +110,9 @@ git clone https://github.com/talesaraujo777/RMAGenLogGPU.git
 
 cd RMAGenLogGPU
 
-chmod +x RMAGenLogGPU.sh
+chmod +x RMAGenLogGPU_HGX_B200.sh
 
-sudo ./RMAGenLogGPU.sh
+sudo ./RMAGenLogGPU_HGX_B200.sh
 
 ```
 
