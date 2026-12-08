@@ -26,7 +26,7 @@ do BMC e utiliza o MAC como identificador do diretório da máquina.
 ## 🧪 Fluxo de execução
 ```text
                                        ┌─────────────────────────┐
-                                       │     RMAGenLogGPU        │
+                                       │      RMAGenLogGPU       │
                                        └────────────┬────────────┘
                                                     │
                                                     ▼
@@ -37,31 +37,31 @@ do BMC e utiliza o MAC como identificador do diretório da máquina.
                                                     │
                                                     ▼
                                        ┌─────────────────────────┐
-                                       │ Cria diretório de logs  │
-                                       │ baseado no MAC do BMC   │
+                                       │  Cria diretório de logs │
+                                       │  baseado no MAC do BMC  │
                                        └────────────┬────────────┘
                                                     │
                                                     ▼
                                        ┌─────────────────────────┐
-                                       │ Coleta informações      │
-                                       │ de hardware             │
+                                       │  Coleta informações     │
+                                       │  de hardware            │
                                        └────────────┬────────────┘
                                                     │
                                                     ▼
                                        ┌─────────────────────────┐
-                                       │ Coleta informações de   │
-                                       │ GPU NVIDIA              │
+                                       │  Coleta informações de  │
+                                       │  GPU NVIDIA             │
                                        └────────────┬────────────┘
                                                     │
                                                     ▼
                                        ┌─────────────────────────┐
-                                       │ Coleta Kernel / dmesg   │
-                                       │ / journal               │
+                                       │  Coleta Kernel / dmesg  │
+                                       │  / journal              │
                                        └────────────┬────────────┘
                                                     │
                                                     ▼
                                        ┌─────────────────────────┐
-                                       │ NVIDIA Bug Report       │
+                                       │    NVIDIA Bug Report    │
                                        └────────────┬────────────┘
                                                     │
                                                     ▼
@@ -111,4 +111,4 @@ LOGs/
         └── nvidia-bug-report.log
 ```
 
-<p align="center"> Desenvolvido por <strong>Tales</strong> 🐧 </p>
+<p align="center"> 🐧 </p>
