@@ -14,14 +14,13 @@ RESET='\033[0m'
 
 cat << "EOF"
 
- ▄▄▄▄▄▄▄   ▄▄▄      ▄▄▄   ▄▄▄▄    ▄▄▄▄▄▄▄              ▄▄▄                   ▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄   ▄▄▄  ▄▄▄ 
- ███▀▀███▄ ████▄  ▄████ ▄██▀▀██▄ ███▀▀▀▀▀              ███                  ███▀▀▀▀▀  ███▀▀███▄ ███  ███ 
- ███▄▄███▀ ███▀████▀███ ███  ███ ███       ▄█▀█▄ ████▄ ███      ▄███▄ ▄████ ███       ███▄▄███▀ ███  ███ 
- ███▀▀██▄  ███  ▀▀  ███ ███▀▀███ ███  ███▀ ██▄█▀ ██ ██ ███      ██ ██ ██ ██ ███  ███▀ ███▀▀▀▀   ███▄▄███ 
- ███  ▀███ ███      ███ ███  ███ ▀██████▀  ▀█▄▄▄ ██ ██ ████████ ▀███▀ ▀████ ▀██████▀  ███       ▀██████▀ 
-                                                                         ██                              
-         Autor: Tales Araujo           github.com/talesaraujo777       ▀▀▀    
-         
+        ▄▄▄▄▄▄▄   ▄▄▄      ▄▄▄   ▄▄▄▄    ▄▄▄▄▄▄▄              ▄▄▄                   ▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄   ▄▄▄  ▄▄▄
+        ███▀▀███▄ ████▄  ▄████ ▄██▀▀██▄ ███▀▀▀▀▀              ███                  ███▀▀▀▀▀  ███▀▀███▄ ███  ███
+        ███▄▄███▀ ███▀████▀███ ███  ███ ███       ▄█▀█▄ ████▄ ███      ▄███▄ ▄████ ███       ███▄▄███▀ ███  ███
+        ███▀▀██▄  ███  ▀▀  ███ ███▀▀███ ███  ███▀ ██▄█▀ ██ ██ ███      ██ ██ ██ ██ ███  ███▀ ███▀▀▀▀   ███▄▄███
+        ███  ▀███ ███      ███ ███  ███ ▀██████▀  ▀█▄▄▄ ██ ██ ████████ ▀███▀ ▀████ ▀██████▀  ███       ▀██████▀ 
+                                                                                ██
+                Autor: Tales Araujo           github.com/talesaraujo777       ▀▀▀
 EOF
 
 # ------------------------------------------------------------------------
@@ -32,9 +31,9 @@ ERROS=0
 
 if sudo apt-get install -y ipmitool >/dev/null 2>&1; then
     echo
-    echo -e "Executando RMAGenLogGPU..."
+    echo -e "${YELLOW}Executando RMAGenLogGPU... ${RESET}"
 else
-    echo -e "${RED}[ERRO]${RESET} IPMITool não responde!" 
+    echo -e "${RED}[ERRO]${RESET} IPMITool não responde!"
     ERROS=$((ERROS + 1))
 fi
 
@@ -70,6 +69,71 @@ else
 fi
 
 cd "$LOG_DIR" || exit 1
+
+# ------------------------------------------------------------------------
+# INICIALIZAÇÃO NVIDIA HGX / DCGM / NVSWITCH
+# ------------------------------------------------------------------------
+
+# Habilita o serviço DCGM
+if sudo systemctl enable nvidia-dcgm >/dev/null 2>&1; then
+    echo -e "${GREEN}[OK]${RESET} Serviço nvidia-dcgm habilitado."
+else
+    echo -e "${YELLOW}[AVISO]${RESET} Não foi possível habilitar nvidia-dcgm."
+fi
+
+# Inicia o serviço DCGM
+if sudo systemctl start nvidia-dcgm >/dev/null 2>&1; then
+    echo -e "${GREEN}[OK]${RESET} Serviço nvidia-dcgm iniciado."
+else
+    echo -e "${YELLOW}[AVISO]${RESET} Não foi possível iniciar nvidia-dcgm."
+fi
+
+# Carrega o módulo ib_umad
+if sudo modprobe ib_umad >/dev/null 2>&1; then
+    echo -e "${GREEN}[OK]${RESET} Módulo ib_umad carregado."
+else
+    echo -e "${YELLOW}[AVISO]${RESET} Não foi possível carregar ib_umad."
+fi
+
+# Inicia o NVIDIA Fabric Manager
+if sudo systemctl start nvidia-fabricmanager >/dev/null 2>&1; then
+    echo -e "${GREEN}[OK]${RESET} Serviço nvidia-fabricmanager iniciado."
+else
+    echo -e "${YELLOW}[AVISO]${RESET} Não foi possível iniciar nvidia-fabricmanager."
+fi
+
+# Captura a lista de GPUs e extrai o UUID de cada dispositivo.
+if GPU_LIST=$(nvidia-smi -L 2>/dev/null); then
+
+    mapfile -t GPU_UUIDS < <(
+        printf '%s\n' "$GPU_LIST" |
+        sed -nE 's/.*UUID: ([^)]+).*/\1/p'
+    )
+
+    if [ "${#GPU_UUIDS[@]}" -gt 0 ]; then
+
+        echo -e "${GREEN}[OK]${RESET} ${#GPU_UUIDS[@]} GPU(s) identificada(s)."
+
+        # Habilita o Persistence Mode individualmente.
+        for GPU_UUID in "${GPU_UUIDS[@]}"; do
+
+            if sudo nvidia-smi -i "$GPU_UUID" -pm 1 >/dev/null 2>&1; then
+                echo -e "${GREEN}[OK]${RESET} Persistence Mode habilitado: $GPU_UUID"
+            else
+                echo -e "${YELLOW}[AVISO]${RESET} Falha ao habilitar Persistence Mode: $GPU_UUID"
+            fi
+
+        done
+
+    else
+        echo -e "${YELLOW}[AVISO]${RESET} Nenhum UUID de GPU foi identificado."
+    fi
+
+else
+    echo -e "${YELLOW}[AVISO]${RESET} Não foi possível executar 'nvidia-smi -L.'"
+fi
+
+echo
 
 # ------------------------------------------------------------------------
 # DMI - BASEBOARD
