@@ -21,7 +21,7 @@ O `RMAGenLogGPU` automatiza a coleta de informações técnicas necessárias
 para análise de servidores com GPUs NVIDIA.
 
 Durante a execução, a ferramenta identifica automaticamente o IP e o MAC
-do BMC e utiliza o MAC como identificador do diretório da máquina.
+do BMC e utiliza o MAC como identificador do diretório que conterá os LOGs da máquina.
 
 ## 🧪 Fluxo de execução
 ```text
