@@ -1,11 +1,11 @@
-                                                                                                                  
-          ▄▄▄▄▄▄▄   ▄▄▄      ▄▄▄   ▄▄▄▄    ▄▄▄▄▄▄▄              ▄▄▄                   ▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄   ▄▄▄  ▄▄▄ 
-          ███▀▀███▄ ████▄  ▄████ ▄██▀▀██▄ ███▀▀▀▀▀              ███                  ███▀▀▀▀▀  ███▀▀███▄ ███  ███ 
-          ███▄▄███▀ ███▀████▀███ ███  ███ ███       ▄█▀█▄ ████▄ ███      ▄███▄ ▄████ ███       ███▄▄███▀ ███  ███ 
-          ███▀▀██▄  ███  ▀▀  ███ ███▀▀███ ███  ███▀ ██▄█▀ ██ ██ ███      ██ ██ ██ ██ ███  ███▀ ███▀▀▀▀   ███▄▄███ 
-          ███  ▀███ ███      ███ ███  ███ ▀██████▀  ▀█▄▄▄ ██ ██ ████████ ▀███▀ ▀████ ▀██████▀  ███       ▀██████▀ 
-                                                                                  ██                              
-                                                                                ▀▀▀                               
+                                                                                                              
+      ▄▄▄▄▄▄▄   ▄▄▄      ▄▄▄   ▄▄▄▄    ▄▄▄▄▄▄▄              ▄▄▄                   ▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄   ▄▄▄  ▄▄▄ 
+      ███▀▀███▄ ████▄  ▄████ ▄██▀▀██▄ ███▀▀▀▀▀              ███                  ███▀▀▀▀▀  ███▀▀███▄ ███  ███ 
+      ███▄▄███▀ ███▀████▀███ ███  ███ ███       ▄█▀█▄ ████▄ ███      ▄███▄ ▄████ ███       ███▄▄███▀ ███  ███ 
+      ███▀▀██▄  ███  ▀▀  ███ ███▀▀███ ███  ███▀ ██▄█▀ ██ ██ ███      ██ ██ ██ ██ ███  ███▀ ███▀▀▀▀   ███▄▄███ 
+      ███  ▀███ ███      ███ ███  ███ ▀██████▀  ▀█▄▄▄ ██ ██ ████████ ▀███▀ ▀████ ▀██████▀  ███       ▀██████▀ 
+                                                                              ██                              
+                                                                            ▀▀▀                               
                                                                                 
 Ferramenta para coleta automatizada de logs e informações de diagnóstico 
 de servidores equipados com GPUs NVIDIA. Desenvolvida para auxiliar nos 
@@ -43,6 +43,12 @@ do BMC e utiliza o MAC como identificador do diretório da máquina.
                                                       │
                                                       ▼
                                          ┌─────────────────────────┐
+                                         │  Habilita módulos e     │
+                                         │  serviços da NVIDIA     │
+                                         └────────────┬────────────┘
+                                                      │
+                                                      ▼
+                                         ┌─────────────────────────┐
                                          │  Coleta informações     │
                                          │  de hardware            │
                                          └────────────┬────────────┘
@@ -66,7 +72,7 @@ do BMC e utiliza o MAC como identificador do diretório da máquina.
                                                       │
                                                       ▼
                                          ┌─────────────────────────┐
-                                         │       COLETA OK         │
+                                         │         LOGs OK         │
                                          └─────────────────────────┘
 ```
 
@@ -110,9 +116,9 @@ git clone https://github.com/talesaraujo777/RMAGenLogGPU.git
 
 cd RMAGenLogGPU
 
-chmod +x RMAGenLogGPU_HGX_B200.sh
+chmod +x RMAGenLogGPU.sh
 
-sudo ./RMAGenLogGPU_HGX_B200.sh
+sudo ./RMAGenLogGPU.sh
 
 ```
 
